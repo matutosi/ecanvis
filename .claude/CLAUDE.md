@@ -219,12 +219,19 @@
 - `3e04278` Add comprehensive appendices for R environment setup, package installation,
   data manipulation, and analysis examples
 
-### 次にやること
+### 未了・次にやること
 
-- **判断待ちは無し** (2026-09-04 時点)．気づいたことが出たらここに足す．
-  - 使ってみて選択肢が増えすぎると感じたら，**群の名前を `twinspan_<id>` に
-    統一する**案がある (いまは自分の分だけ `twinspan` で不揃い)．
-    2026-09-04 に選択肢 b として挙げたもので，採らなかった．
+**するべきことはこの一覧だけに書く** (ほかの節には番号で指す)．終わったら行を消し，経緯は [history](notes/history.md) へ．
+2026-12-22 にまとめる前の記述は history の「2026-12-22 (まとめる前の「次にやること」)」に原文がある．
+
+#### B. 作業 (判断なしで進められる)
+
+1. **ブラウザでアプリを起動して目視で確かめる**．`conditionalPanel` の表示切り替えや図の見た目は，実際に走らせないと分からない (UI が組めることは `test-ui.R` で確認済み)．
+
+#### C. 相手待ち・別の機会
+
+1. **群の名前を `twinspan_<id>` に統一する** (使ってみて選択肢が増えすぎると感じたら．いまは自分の分だけ `twinspan` で不揃い)．
+2. **パッケージとしての体裁を整える** (NAMESPACE と man/ が無く，DESCRIPTION の Imports も実態と合っていない．shiny アプリとして shinyapps.io へ配置する運用のため，当面は問題にならない)．
 
 ## テスト
 
@@ -247,10 +254,5 @@
 - `R/global.R` を実行するとパッケージのインストールが走るため，
   テストからは読み込まない．`source()` するファイルの一覧がずれないよう，
   `tests/testthat/test-global.R` が `global.R` とヘルパーの `app_files` を突き合わせる．
-- パッケージとしての体裁は未整備 (NAMESPACE と man/ が無く，
-  DESCRIPTION の Imports も実態と合っていない)．
-  shiny アプリとして shinyapps.io へ配置する運用のため，当面は問題にならない．
-- **ブラウザでアプリを起動しての目視確認はしていない**．
-  `reactable`・`shinycssloaders` は 2026-09-04 に x280-home へ導入したので，
-  UI 関数が組めることは `test-ui.R` で機械的に確かめられる．
-  ただし `conditionalPanel` の表示切り替えや図の見た目は，実際に走らせないと分からない．
+- パッケージとしての体裁の未整備と，ブラウザでの目視確認は「次にやること」の C2・B1．
+  `reactable`・`shinycssloaders` は 2026-09-04 に x280-home へ導入した．
